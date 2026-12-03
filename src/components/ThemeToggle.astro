@@ -1,0 +1,40 @@
+<button id="theme-toggle" type="button" aria-label="Switch to day mode" title="Switch to day mode">
+  <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+  <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+</button>
+<script>
+  const button = document.getElementById('theme-toggle')!;
+  const root = document.documentElement;
+  function updateLabel() {
+    const label = root.dataset.theme === 'light' ? 'Switch to night mode' : 'Switch to day mode';
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+  }
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch { /* Still works without storage. */ }
+    updateLabel();
+  });
+  window.addEventListener('storage', (event) => {
+    if(event.key === 'portfolio-theme') {
+      root.dataset.theme = event.newValue === 'light' ? 'light' : 'dark';
+      updateLabel();
+    }
+  });
+  updateLabel();
+</script>
+<style is:global>
+  #theme-toggle { position:fixed; top:26px; right:20px; z-index:110; width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--white-icon-tr); border-radius:50%; background:var(--component-bg); color:var(--white); box-shadow:0 3px 15px #00000012; cursor:pointer; }
+  #theme-toggle:hover { color:var(--sec); border-color:var(--sec); }
+  #theme-toggle svg { width:22px; height:22px; }
+  #theme-toggle .moon, :root[data-theme="light"] #theme-toggle .sun { display:none; }
+  :root[data-theme="light"] #theme-toggle .moon { display:block; }
+  :root { color-scheme:dark; --surface:#1414149c; --section-border:#ffffff10; --glitch-rgb:16,16,16; --shine-mid:#eee5ff; }
+  :root[data-theme="light"] { color-scheme:light; --background:#f8f7fc; --component-bg:#ffffffee; --surface:#ffffffb8; --section-border:#30204b20; --sec:#7040be; --white:#252033; --white-icon:#60596f; --white-icon-tr:#30204b20; --glitch-rgb:248,247,252; --shine-mid:#8c50c8; }
+  body { color:var(--white); }
+  :root[data-theme="light"] nav a.active { color:var(--white) !important; }
+  :root[data-theme="light"] .hover\:text-white:hover { color:var(--white); }
+  :root[data-theme="light"] input::placeholder, :root[data-theme="light"] textarea::placeholder { color:var(--white-icon); opacity:1; }
+  :root[data-theme="light"] button[type="submit"] { opacity:1; }
+  @media(max-width:767px) { #theme-toggle { top:12px; right:12px; } #home { padding-top:24px; } }
+</style>

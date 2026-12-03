@@ -6,15 +6,15 @@ const roles = [
 ];
 const certifications = ["ServiceNow Certified Application Developer (CAD) — ServiceNow · June 2026", "Natural Language Processing for Developers — Infosys Springboard · July 2025", "AWS Academy Cloud Architecting — AWS · April 2025", "Generative AI — HCL GUVI · September 2024"];
 ---
-<section id="experience" class="py-12 border-t border-[#ffffff10] text-[var(--white)]">
+<section id="experience" class="py-12 border-t border-[var(--section-border)] text-[var(--white)]">
  <div class="max-w-5xl mx-auto">
   <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">My journey</h2>
   <h3 class="text-4xl md:text-5xl font-medium mb-8">Experience</h3>
   <p class="text-[var(--white-icon)] leading-relaxed mb-10 max-w-3xl">Computer Science and Data Science undergraduate with hands-on experience in full-stack development, data analytics and AI-driven applications. A strong foundation in data structures, DBMS, operating systems, computer networks and problem-solving.</p>
   <div class="space-y-8">{roles.map(role => (<article class="border-l border-[var(--sec)] pl-6"><p class="text-sm text-[var(--sec)] mb-2">{role.date}</p><h4 class="text-xl md:text-2xl font-semibold">{role.title}</h4><p class="text-[var(--white-icon)] mt-2 mb-4">{role.company}</p><ul class="list-disc pl-5 space-y-2 text-[var(--white-icon)] leading-relaxed text-sm">{role.points.map(point => <li>{point}</li>)}</ul></article>))}</div>
   <div class="grid md:grid-cols-2 gap-8 mt-16">
-   <article class="p-6 rounded-2xl border border-[var(--white-icon-tr)] bg-[#1414149c]"><h3 class="text-2xl mb-5">Education</h3><p class="text-[var(--sec)] text-sm mb-3">September 2023 – May 2027</p><h4 class="text-lg font-medium">B.Tech — Computer Science and Data Science</h4><p class="text-[var(--white-icon)] mt-3 leading-relaxed">Vignana Bharathi Institute of Technology, Hyderabad</p><p class="text-[var(--white-icon)] mt-4 text-sm">Programming: Python, SQL, C, JavaScript</p></article>
-   <article class="p-6 rounded-2xl border border-[var(--white-icon-tr)] bg-[#1414149c]"><h3 class="text-2xl mb-5">Certifications</h3><ul class="space-y-4 text-sm text-[var(--white-icon)] leading-relaxed">{certifications.map(cert => <li>{cert}</li>)}</ul></article>
+   <article class="p-6 rounded-2xl border border-[var(--white-icon-tr)] bg-[var(--surface)]"><h3 class="text-2xl mb-5">Education</h3><p class="text-[var(--sec)] text-sm mb-3">September 2023 – May 2027</p><h4 class="text-lg font-medium">B.Tech — Computer Science and Data Science</h4><p class="text-[var(--white-icon)] mt-3 leading-relaxed">Vignana Bharathi Institute of Technology, Hyderabad</p><p class="text-[var(--white-icon)] mt-4 text-sm">Programming: Python, SQL, C, JavaScript</p></article>
+   <article class="p-6 rounded-2xl border border-[var(--white-icon-tr)] bg-[var(--surface)]"><h3 class="text-2xl mb-5">Certifications</h3><ul class="space-y-4 text-sm text-[var(--white-icon)] leading-relaxed">{certifications.map(cert => <li>{cert}</li>)}</ul></article>
   </div>
  </div>
 </section>
