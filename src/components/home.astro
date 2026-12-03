@@ -1,31 +1,71 @@
 ---
-import LetterGlitch from "../React/LetterGlitch.tsx";
-import LogoWall from "../components/logoWall.astro";
-import SkillsList from "../React/SkillsList.tsx";
+const skills = [
+  {
+    title: "Data analytics",
+    label: "01 / DISCOVER",
+    tools: "Python · SQL · Pandas · NumPy",
+    description:
+      "Cleaning complex datasets, exploring patterns and translating analytical findings into clear, actionable insights.",
+  },
+  {
+    title: "Machine learning & AI",
+    label: "02 / MODEL",
+    tools: "Scikit-learn · NLP · Agentic AI",
+    description:
+      "Building regression and forecasting models, and coordinating intelligent agents to solve practical problems.",
+  },
+  {
+    title: "Full-stack & mobile",
+    label: "03 / BUILD",
+    tools: "Django · Angular · Ionic · REST APIs",
+    description:
+      "Connecting data with usable experiences through web applications, mobile interfaces and reliable APIs.",
+  },
+];
 ---
 
-<section class="text-[var(--white)] mt-12 md:mt-0" id="home">
-  <div class="max-w-5xl mx-auto space-y-8 md:py-36 pb-14">
-    <div class="text-left space-y-4">
-      <p class="text-md md:text-lg text-[var(--white-icon)] shiny-white">
-        Hi, I'm Swathi Duggineni
+<section id="home" class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="status-dot"></span> SWATHI DUGGINENI{" "}
+        <span class="muted"> / PORTFOLIO</span>
       </p>
-      <div
-        class="flex flex-col lg:flex-row lg:items-center space-y-4 lg:space-y-0 lg:space-x-8 md:gap-4"
-      >
-        <h1
-          class="text-[var(--white)] text-5xl md:text-6xl font-medium text-pretty leading-none"
-        >
-          Data <br /> Analyst
-        </h1>
-        <p class="text-md md:text-2xl text-[var(--white-icon)]">
-          Building full-stack applications and intelligent solutions
-          through <span class="text-[var(--sec)] shiny-sec"
-            >data science & AI</span
-          >.
-        </p>
+      <h1>
+        Data Analyst
+        <span class="gradient-text">
+          Curiosity to
+          <br />
+          clarity.
+        </span>
+      </h1>
+      <p class="hero-description">
+        I turn data into meaningful insights and ideas into intelligent
+        applications. Exploring the intersection of{" "}
+        <strong>analytics, AI and thoughtful engineering.</strong>
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="button primary">
+          Explore my work{" "}
+          <span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M6 18 18 6M6 6h12v12" />
+            </svg>
+          </span>
+        </a>
+        <a href="#contact" class="button secondary">
+          Let's connect <span>→</span>
+        </a>
       </div>
-      <div class="flex justify-start gap-2 pt-3 md:pt-6">
+      <div class="social-row">
         <a
           target="_blank"
           href="https://github.com/Swatheee"
@@ -39,9 +79,7 @@ import SkillsList from "../React/SkillsList.tsx";
             fill="currentColor"
             class="size-8"
           >
-            <path
-              d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z"
-            ></path>
+            <path d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z"></path>
           </svg>
         </a>
         <a
@@ -56,9 +94,7 @@ import SkillsList from "../React/SkillsList.tsx";
             fill="currentColor"
             class="size-8"
           >
-            <path
-              d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55173 6.1725 8.55173 7.026C8.55173 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z"
-            ></path>
+            <path d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55173 6.1725 8.55173 7.026C8.55173 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z"></path>
           </svg>
         </a>
         <a
@@ -79,46 +115,152 @@ import SkillsList from "../React/SkillsList.tsx";
             ></path>
           </svg>
         </a>
+        <span class="location">Based in Hyderabad, India</span>
       </div>
     </div>
-
-    <LogoWall />
-
-    <div class="flex flex-col lg:flex-row items-center gap-8">
-      <SkillsList client:load />
+    <div class="insight-card">
+      <div class="panel-heading">
+        <span>
+          <span class="status-dot"></span> THE ANALYTICAL MINDSET
+        </span>
+        <span class="window-dots">•••</span>
+      </div>
+      <div class="chart-heading">
+        <div>
+          <p class="eyebrow">FROM INFORMATION TO INSIGHT</p>
+          <h2 id="workflow-title">Find the signal.</h2>
+        </div>
+        <span class="chart-symbol">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="M6 18 18 6M6 6h12v12" />
+          </svg>
+        </span>
+      </div>
+      <div class="chart-art" aria-hidden="true">
+        <div class="chart-grid"></div>
+        <svg viewBox="0 0 500 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#a78bfa" stop-opacity=".35" />
+              <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 170 C50 170 65 95 110 110 S170 165 210 100 S270 130 310 70 S365 90 410 45 S460 65 500 12 L500 200 L0 200Z"
+            fill="url(#area)"
+          />
+          <path
+            d="M0 170 C50 170 65 95 110 110 S170 165 210 100 S270 130 310 70 S365 90 410 45 S460 65 500 12"
+            fill="none"
+            stroke="#bca3ff"
+            stroke-width="3"
+          />
+        </svg>
+        <span class="chart-note">ILLUSTRATION / ANALYTICAL WORKFLOW</span>
+      </div>
       <div
-        class="flex justify-center md:w-full md:h-[292px] w-full max-w-full h-[290px] pt-3 md:pt-9 md:ml-16"
+        class="workflow-controls"
+        aria-label="Explore my analytical workflow"
       >
-        <LetterGlitch
-          client:load
-          glitchColors={["#5e4491", "#A476FF", "#241a38"]}
-          glitchSpeed={33}
-          centerVignette={false}
-          outerVignette={true}
-          smooth={true}
-        />
+        <button type="button" aria-pressed="true" data-step="0">
+          01 Explore
+        </button>
+        <button type="button" aria-pressed="false" data-step="1">
+          02 Model
+        </button>
+        <button type="button" aria-pressed="false" data-step="2">
+          03 Communicate
+        </button>
+      </div>
+      <p id="workflow-copy" aria-live="polite">
+        Start with questions. Clean the data, explore relationships and uncover
+        the patterns worth investigating.
+      </p>
+      <div class="panel-bottom">
+        <span>Python + SQL</span>
+        <span>INSIGHT-DRIVEN BY DESIGN</span>
       </div>
     </div>
   </div>
+  <div class="evidence-row">
+    <div>
+      <strong>10,000+</strong>
+      <span>records analyzed at Dexterity Global</span>
+    </div>
+    <div>
+      <strong>04</strong>
+      <span>projects across data, AI & applications</span>
+    </div>
+    <div>
+      <strong>20+</strong>
+      <span>students reached in AI sessions</span>
+    </div>
+    <a href="#skills">
+      Discover my toolkit <span>↓</span>
+    </a>
+  </div>
 </section>
-
-<style is:global>
-  .shiny-sec {
-    background: linear-gradient(135deg, #a476ff 25%, #eee5ff 50%, #a476ff 75%);
-    background-size: 400% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shine 3s linear infinite;
-  }
-
-  @keyframes shine {
-    0% {
-      background-position: 100% 50%;
-    }
-    30%,
-    70% {
-      background-position: 0% 50%;
-    }
-  }
-</style>
+<section id="skills" class="skills-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">THE TOOLKIT</p>
+      <h2>
+        Different tools.
+        <br />
+        <span class="muted">One problem-solving mindset.</span>
+      </h2>
+    </div>
+    <p>From the first question to the final experience.</p>
+  </div>
+  <div class="skills-grid">
+    {skills.map((skill, i) => (
+      <details class="skill-card" open={i === 0}>
+        <summary>
+          <span class="eyebrow">{skill.label}</span>
+          <h3>{skill.title}</h3>
+          <span class="expand-mark">+</span>
+        </summary>
+        <p>{skill.description}</p>
+        <div class="skill-tools">{skill.tools}</div>
+      </details>
+    ))}
+  </div>
+</section>
+<script>
+  const steps = [
+    {
+      title: "Find the signal.",
+      copy: "Start with questions. Clean the data, explore relationships and uncover the patterns worth investigating.",
+    },
+    {
+      title: "Make the connection.",
+      copy: "Engineer useful features and build models to understand trends, forecast patterns and test ideas.",
+    },
+    {
+      title: "Make insights useful.",
+      copy: "Translate findings into visual stories, clear reports and applications that people can use.",
+    },
+  ];
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-step]")
+    .forEach((button) =>
+      button.addEventListener("click", () => {
+        const step = steps[Number(button.dataset.step)];
+        document
+          .querySelectorAll("[data-step]")
+          .forEach((item) =>
+            item.setAttribute("aria-pressed", String(item === button)),
+          );
+        document.getElementById("workflow-title")!.textContent = step.title;
+        document.getElementById("workflow-copy")!.textContent = step.copy;
+      }),
+    );
+</script>

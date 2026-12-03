@@ -2,14 +2,38 @@
   <div class="max-w-5xl mx-auto">
     <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Let's talk</h2>
     <h3 class="text-4xl md:text-5xl font-medium text-[var(--white)] mb-6">
-      Contact
+      Let’s build something meaningful.
     </h3>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div class="text-[var(--white-icon)]">
         <p class="mb-4">
           Have a question or a project in mind? Feel free to reach out.
         </p>
-        <p class="mb-4 break-all"><a href="mailto:duggineniswathi617@gmail.com">duggineniswathi617@gmail.com</a></p><div class="flex items-center gap-2">
+        <p class="eyebrow mb-4">A CONVERSATION STARTS HERE</p>
+        <p class="mb-4 break-all">
+          <a href="mailto:duggineniswathi617@gmail.com">
+            duggineniswathi617@gmail.com
+          </a>
+        </p>
+        <button type="button" id="copy-email" class="button secondary">
+          Copy email{" "}
+          <span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <rect x="8" y="8" width="12" height="12" rx="2" />
+              <path d="M16 8V4H4v12h4" />
+            </svg>
+          </span>
+        </button>
+        <p id="copy-status" role="status" class="copy-status"></p>
+        <div class="flex items-center gap-2">
           <span>Location:</span>
           <span class="text-[var(--white)]">Hyderabad, Telangana, India</span>
         </div>
@@ -25,20 +49,25 @@
           <input
             type="text"
             name="from_name"
-            aria-label="Name" placeholder="Name"
+            aria-label="Name"
+            placeholder="Your name"
+            autocomplete="name"
             required
             class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]"
           />
           <input
             type="email"
             name="reply_to"
-            aria-label="Email" placeholder="Email"
+            aria-label="Email"
+            placeholder="you@example.com"
+            autocomplete="email"
             required
             class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]"
           />
           <textarea
             name="message"
-            aria-label="Message" placeholder="Message"
+            aria-label="Message"
+            placeholder="Tell me about your idea…"
             rows="6"
             required
             class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)] resize-none"
@@ -52,6 +81,7 @@
         </form>
         <div
           id="form-message"
+          role="status"
           class="hidden justify-center items-center mt-4 text-[var(--white)] text-lg"
         >
           Your email app will open a draft. Send it there to contact Swathi.
@@ -62,6 +92,15 @@
 </section>
 
 <script>
+  document.getElementById("copy-email")?.addEventListener("click", async () => {
+    const status = document.getElementById("copy-status")!;
+    try {
+      await navigator.clipboard.writeText("duggineniswathi617@gmail.com");
+      status.textContent = "Email copied to clipboard.";
+    } catch {
+      status.textContent = "Copy this address: duggineniswathi617@gmail.com";
+    }
+  });
   const form = document.getElementById("contact-form") as HTMLFormElement;
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -72,7 +111,10 @@
 From: ${data.get("from_name")}
 Email: ${data.get("reply_to")}`;
     document.getElementById("form-message")?.classList.remove("hidden");
-    window.open(`mailto:duggineniswathi617@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
-
+    window.open(
+      `mailto:duggineniswathi617@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   });
 </script>
