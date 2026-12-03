@@ -1,0 +1,78 @@
+<section id="contact" class="w-full py-12 border-t border-[#ffffff10]">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Let's talk</h2>
+    <h3 class="text-4xl md:text-5xl font-medium text-[var(--white)] mb-6">
+      Contact
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="text-[var(--white-icon)]">
+        <p class="mb-4">
+          Have a question or a project in mind? Feel free to reach out.
+        </p>
+        <p class="mb-4 break-all"><a href="mailto:duggineniswathi617@gmail.com">duggineniswathi617@gmail.com</a></p><p class="mb-4"><a href="tel:+918977020166">+91 89770 20166</a></p><div class="flex items-center gap-2">
+          <span>Location:</span>
+          <span class="text-[var(--white)]">Hyderabad, Telangana, India</span>
+        </div>
+      </div>
+
+      <div>
+        <form
+          id="contact-form"
+          action="mailto:duggineniswathi617@gmail.com"
+          method="POST"
+          class="flex flex-col gap-4"
+        >
+          <input
+            type="text"
+            name="from_name"
+            aria-label="Name" placeholder="Name"
+            required
+            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]"
+          />
+          <input
+            type="email"
+            name="reply_to"
+            aria-label="Email" placeholder="Email"
+            required
+            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]"
+          />
+          <textarea
+            name="message"
+            aria-label="Message" placeholder="Message"
+            rows="6"
+            required
+            class="px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)] resize-none"
+          ></textarea>
+          <button
+            type="submit"
+            class="px-4 py-2 bg-[var(--white-icon-tr)] text-[var(--white)] rounded-lg opacity-60 transition-opacity border border-[var(--white-icon-tr)] hover:opacity-100 hover:bg-[var(--white-icon-tr)]"
+          >
+            Open email draft
+          </button>
+        </form>
+        <div
+          id="form-message"
+          class="hidden justify-center items-center mt-4 text-[var(--white)] text-lg"
+        >
+          Your email app will open a draft. Send it there to contact Swathi.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const subject = `Portfolio inquiry from ${data.get("from_name")}`;
+    const body = `${data.get("message")}
+
+From: ${data.get("from_name")}
+Email: ${data.get("reply_to")}`;
+    document.getElementById("form-message")?.classList.remove("hidden");
+    window.open(`mailto:duggineniswathi617@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
+
+  });
+</script>
