@@ -3,7 +3,6 @@ interface Props {
   title: string;
 }
 
-import "../styles/enhancements.css";
 const { title } = Astro.props;
 ---
 
@@ -27,15 +26,24 @@ const { title } = Astro.props;
       crossorigin="anonymous"
     />
 
-    <meta property="og:title" content="Swathi Duggineni | Data Analyst" />
+    <meta
+      property="og:title"
+      content="Swathi Duggineni | Data Analyst"
+    />
     <meta
       property="og:description"
       content="Explore Swathi Duggineni’s projects, experience, skills and education."
     />
-    <meta property="og:image" content="/og.image.svg" />
+    <meta
+      property="og:image"
+      content="/og.image.svg"
+    />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Swathi Duggineni Portfolio" />
+    <meta
+      property="og:site_name"
+      content="Swathi Duggineni Portfolio"
+    />
 
     <!-- Structured Data (JSON-LD) -->
     <script is:inline type="application/ld+json">
@@ -44,18 +52,18 @@ const { title } = Astro.props;
         "@type": "Person",
         "name": "Swathi Duggineni",
         "alternateName": "Swathi Duggineni",
-
+        
         "image": "/og.image.svg",
-        "sameAs": ["https://linkedin.com/in/swathi-duggineni-201b5a293"],
+        "sameAs": [
+          
+          "https://linkedin.com/in/swathi-duggineni-201b5a293"
+        ],
         "jobTitle": "Data Analyst",
         "description": "Data Analyst turning data into insights with Python, SQL and machine learning."
       }
     </script>
   </head>
   <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
-    <a class="skip-link" href="#main-content">
-      Skip to content
-    </a>
     <slot />
   </body>
 </html>
@@ -90,22 +98,9 @@ const { title } = Astro.props;
     margin: 0;
   }
 
-  section[id] {
-    scroll-margin-top: 100px;
-  }
-  :focus-visible {
-    outline: 2px solid var(--sec);
-    outline-offset: 5px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation: none !important;
-      transition: none !important;
-      scroll-behavior: auto !important;
-    }
-  }
+  section[id] { scroll-margin-top: 100px; }
+  :focus-visible { outline: 2px solid var(--sec); outline-offset: 5px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
   *::selection {
     background-color: var(--sec);
     color: var(--background);
