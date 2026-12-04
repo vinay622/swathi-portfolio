@@ -1,6 +1,6 @@
 # Swathi Duggineni — Portfolio
 
-Personalized from [Gothsec/dark-minimal](https://github.com/Gothsec/dark-minimal), retaining its Montserrat typography, charcoal/purple palette, animated technology strip, letter-glitch canvas, skill accordions and responsive project grid. Original MIT license is in LICENSE.
+Personalized from retaining its Montserrat typography, charcoal/purple palette, animated technology strip, letter-glitch canvas, skill accordions and responsive project grid. Original MIT license is in LICENSE.
 
 Content comes from the supplied resume. Includes experience, education, certifications, GitHub, LinkedIn, email and a downloadable PDF. Project artwork is conceptual, not application screenshots. No project repository or live-demo URLs were supplied. The contact form opens an email draft in the visitor's email application; it does not send mail from a server. No Firebase or Formspree credentials are needed.
 
